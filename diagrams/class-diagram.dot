@@ -1,0 +1,257 @@
+digraph ClassDiagram {
+  graph [fontname="DejaVu Sans", fontsize=11, rankdir=TB, nodesep=0.28, ranksep=0.45, compound=true, pad=0.2];
+  node [fontname="DejaVu Sans", fontsize=9, shape=plaintext];
+  edge [fontname="DejaVu Sans", fontsize=8];
+
+  subgraph cluster_cli {
+    label="cli"; style="rounded,dashed"; color="#666666";
+    ConsoleApp [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD BGCOLOR="#dae8fc"><B>ConsoleApp</B></TD></TR>
+        <TR><TD ALIGN="LEFT">- authService: AuthService</TD></TR>
+        <TR><TD ALIGN="LEFT">- listService: ListService</TD></TR>
+        <TR><TD ALIGN="LEFT">- taskService: TaskService</TD></TR>
+        <TR><TD ALIGN="LEFT">- clock: MutableClock</TD></TR>
+        <TR><TD ALIGN="LEFT">+ run(): void</TD></TR>
+        <TR><TD ALIGN="LEFT">- handle(command, parts): String</TD></TR>
+        <TR><TD ALIGN="LEFT">- deleteTask(parts): String</TD></TR>
+      </TABLE>>];
+  }
+
+  subgraph cluster_service {
+    label="service"; style="rounded,dashed"; color="#666666";
+    AuthService [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD BGCOLOR="#dae8fc"><B>AuthService</B></TD></TR>
+        <TR><TD ALIGN="LEFT">- users: UserRepository</TD></TR>
+        <TR><TD ALIGN="LEFT">- hasher: PasswordHasher</TD></TR>
+        <TR><TD ALIGN="LEFT">- session: Session</TD></TR>
+        <TR><TD ALIGN="LEFT">+ register(username, password): String</TD></TR>
+        <TR><TD ALIGN="LEFT">+ login(username, password): String</TD></TR>
+        <TR><TD ALIGN="LEFT">+ logout(): String</TD></TR>
+      </TABLE>>];
+    ListService [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD BGCOLOR="#dae8fc"><B>ListService</B></TD></TR>
+        <TR><TD ALIGN="LEFT">- lists: ListRepository</TD></TR>
+        <TR><TD ALIGN="LEFT">- tasks: TaskRepository</TD></TR>
+        <TR><TD ALIGN="LEFT">- session: Session</TD></TR>
+        <TR><TD ALIGN="LEFT">+ createList(name): String</TD></TR>
+        <TR><TD ALIGN="LEFT">+ listLists(): String</TD></TR>
+        <TR><TD ALIGN="LEFT">+ deleteList(listId): String</TD></TR>
+      </TABLE>>];
+    TaskService [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD BGCOLOR="#dae8fc"><B>TaskService</B></TD></TR>
+        <TR><TD ALIGN="LEFT">- lists: ListRepository</TD></TR>
+        <TR><TD ALIGN="LEFT">- tasks: TaskRepository</TD></TR>
+        <TR><TD ALIGN="LEFT">- session: Session</TD></TR>
+        <TR><TD ALIGN="LEFT">- clock: Clock</TD></TR>
+        <TR><TD ALIGN="LEFT">+ addTask(listId, title, priority, deadline): String</TD></TR>
+        <TR><TD ALIGN="LEFT">+ showTasks(listId): String</TD></TR>
+        <TR><TD ALIGN="LEFT">+ editTask(taskId, title, priority, deadline): String</TD></TR>
+        <TR><TD ALIGN="LEFT">+ changeStatus(taskId, status): String</TD></TR>
+        <TR><TD ALIGN="LEFT">+ deleteTask(taskId): String</TD></TR>
+        <TR><TD ALIGN="LEFT">+ showOverdue(): String</TD></TR>
+      </TABLE>>];
+    Session [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD BGCOLOR="#dae8fc"><B>Session</B></TD></TR>
+        <TR><TD ALIGN="LEFT">- userId: Long</TD></TR>
+        <TR><TD ALIGN="LEFT">+ isAuthenticated(): boolean</TD></TR>
+        <TR><TD ALIGN="LEFT">+ login(userId): void</TD></TR>
+        <TR><TD ALIGN="LEFT">+ logout(): void</TD></TR>
+        <TR><TD ALIGN="LEFT">+ requireUserId(): long</TD></TR>
+        <TR><TD ALIGN="LEFT">+ currentUserId(): OptionalLong</TD></TR>
+      </TABLE>>];
+    MutableClock [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD BGCOLOR="#dae8fc"><B>MutableClock</B></TD></TR>
+        <TR><TD ALIGN="LEFT">- clock: Clock</TD></TR>
+        <TR><TD ALIGN="LEFT">+ setToday(today): void</TD></TR>
+        <TR><TD ALIGN="LEFT">+ instant(): Instant</TD></TR>
+        <TR><TD ALIGN="LEFT">+ getZone(): ZoneId</TD></TR>
+      </TABLE>>];
+  }
+
+  subgraph cluster_repository {
+    label="repository"; style="rounded,dashed"; color="#666666";
+    UserRepository [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD BGCOLOR="#fff2cc"><B>&laquo;interface&raquo;<BR/>UserRepository</B></TD></TR>
+        <TR><TD ALIGN="LEFT">+ save(user: User): User</TD></TR>
+        <TR><TD ALIGN="LEFT">+ findByUsername(username): Optional&lt;User&gt;</TD></TR>
+        <TR><TD ALIGN="LEFT">+ findById(id): Optional&lt;User&gt;</TD></TR>
+      </TABLE>>];
+    ListRepository [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD BGCOLOR="#fff2cc"><B>&laquo;interface&raquo;<BR/>ListRepository</B></TD></TR>
+        <TR><TD ALIGN="LEFT">+ save(list: TodoList): TodoList</TD></TR>
+        <TR><TD ALIGN="LEFT">+ findById(id): Optional&lt;TodoList&gt;</TD></TR>
+        <TR><TD ALIGN="LEFT">+ findByOwnerId(ownerId): List&lt;TodoList&gt;</TD></TR>
+        <TR><TD ALIGN="LEFT">+ deleteById(id): void</TD></TR>
+      </TABLE>>];
+    TaskRepository [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD BGCOLOR="#fff2cc"><B>&laquo;interface&raquo;<BR/>TaskRepository</B></TD></TR>
+        <TR><TD ALIGN="LEFT">+ save(task: Task): Task</TD></TR>
+        <TR><TD ALIGN="LEFT">+ findById(id): Optional&lt;Task&gt;</TD></TR>
+        <TR><TD ALIGN="LEFT">+ findByListId(listId): List&lt;Task&gt;</TD></TR>
+        <TR><TD ALIGN="LEFT">+ deleteById(id): void</TD></TR>
+      </TABLE>>];
+    DataAccessException [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD BGCOLOR="#f8cecc"><B>DataAccessException</B></TD></TR>
+        <TR><TD ALIGN="LEFT">&lt;&lt;RuntimeException&gt;&gt;</TD></TR>
+      </TABLE>>];
+  }
+
+  subgraph cluster_memory {
+    label="repository.memory"; style="rounded,dashed"; color="#666666";
+    InMemoryUserRepository [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD BGCOLOR="#d5e8d4"><B>InMemoryUserRepository</B></TD></TR>
+        <TR><TD ALIGN="LEFT">- byId: Map&lt;Long, User&gt;</TD></TR>
+        <TR><TD ALIGN="LEFT">- byUsername: Map&lt;String, User&gt;</TD></TR>
+        <TR><TD ALIGN="LEFT">- nextId: long</TD></TR>
+      </TABLE>>];
+    InMemoryListRepository [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD BGCOLOR="#d5e8d4"><B>InMemoryListRepository</B></TD></TR>
+        <TR><TD ALIGN="LEFT">- byId: Map&lt;Long, TodoList&gt;</TD></TR>
+        <TR><TD ALIGN="LEFT">- nextId: long</TD></TR>
+      </TABLE>>];
+    InMemoryTaskRepository [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD BGCOLOR="#d5e8d4"><B>InMemoryTaskRepository</B></TD></TR>
+        <TR><TD ALIGN="LEFT">- byId: Map&lt;Long, Task&gt;</TD></TR>
+        <TR><TD ALIGN="LEFT">- nextId: long</TD></TR>
+      </TABLE>>];
+  }
+
+  subgraph cluster_security {
+    label="security"; style="rounded,dashed"; color="#666666";
+    PasswordHasher [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD BGCOLOR="#fff2cc"><B>&laquo;interface&raquo;<BR/>PasswordHasher</B></TD></TR>
+        <TR><TD ALIGN="LEFT">+ hash(password): PasswordHash</TD></TR>
+        <TR><TD ALIGN="LEFT">+ matches(password, stored): boolean</TD></TR>
+      </TABLE>>];
+    Pbkdf2PasswordHasher [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD BGCOLOR="#d5e8d4"><B>Pbkdf2PasswordHasher</B></TD></TR>
+        <TR><TD ALIGN="LEFT">+ ITERATIONS = 120000</TD></TR>
+        <TR><TD ALIGN="LEFT">+ SALT_BYTES = 16</TD></TR>
+        <TR><TD ALIGN="LEFT">+ KEY_BITS = 256</TD></TR>
+        <TR><TD ALIGN="LEFT">+ hash(password): PasswordHash</TD></TR>
+        <TR><TD ALIGN="LEFT">+ matches(password, stored): boolean</TD></TR>
+      </TABLE>>];
+  }
+
+  subgraph cluster_model {
+    label="model"; style="rounded,dashed"; color="#666666";
+    User [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD BGCOLOR="#e1d5e7"><B>User &laquo;record&raquo;</B></TD></TR>
+        <TR><TD ALIGN="LEFT">+ id: long</TD></TR>
+        <TR><TD ALIGN="LEFT">+ username: String</TD></TR>
+        <TR><TD ALIGN="LEFT">+ passwordHash: PasswordHash</TD></TR>
+      </TABLE>>];
+    PasswordHash [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD BGCOLOR="#e1d5e7"><B>PasswordHash &laquo;record&raquo;</B></TD></TR>
+        <TR><TD ALIGN="LEFT">+ salt: byte[]</TD></TR>
+        <TR><TD ALIGN="LEFT">+ hash: byte[]</TD></TR>
+        <TR><TD ALIGN="LEFT">+ iterations: int</TD></TR>
+      </TABLE>>];
+    ListName [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD BGCOLOR="#e1d5e7"><B>ListName</B></TD></TR>
+        <TR><TD ALIGN="LEFT">- value: String</TD></TR>
+        <TR><TD ALIGN="LEFT">+ of(raw): ListName</TD></TR>
+        <TR><TD ALIGN="LEFT">+ value(): String</TD></TR>
+      </TABLE>>];
+    TodoList [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD BGCOLOR="#e1d5e7"><B>TodoList &laquo;record&raquo;</B></TD></TR>
+        <TR><TD ALIGN="LEFT">+ id: long</TD></TR>
+        <TR><TD ALIGN="LEFT">+ ownerId: long</TD></TR>
+        <TR><TD ALIGN="LEFT">+ name: ListName</TD></TR>
+      </TABLE>>];
+    Task [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD BGCOLOR="#e1d5e7"><B>Task &laquo;record&raquo;</B></TD></TR>
+        <TR><TD ALIGN="LEFT">+ id: long</TD></TR>
+        <TR><TD ALIGN="LEFT">+ listId: long</TD></TR>
+        <TR><TD ALIGN="LEFT">+ title: String</TD></TR>
+        <TR><TD ALIGN="LEFT">+ priority: Priority</TD></TR>
+        <TR><TD ALIGN="LEFT">+ deadline: LocalDate [0..1]</TD></TR>
+        <TR><TD ALIGN="LEFT">+ status: TaskStatus</TD></TR>
+        <TR><TD ALIGN="LEFT">+ withDetails(title, priority, deadline): Task</TD></TR>
+        <TR><TD ALIGN="LEFT">+ withStatus(status): Task</TD></TR>
+      </TABLE>>];
+    Priority [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD BGCOLOR="#ffe6cc"><B>Priority &laquo;enumeration&raquo;</B></TD></TR>
+        <TR><TD ALIGN="LEFT">LOW, MEDIUM, HIGH</TD></TR>
+        <TR><TD ALIGN="LEFT">- label: String</TD></TR>
+        <TR><TD ALIGN="LEFT">+ label(): String</TD></TR>
+        <TR><TD ALIGN="LEFT">+ parse(raw): Priority</TD></TR>
+      </TABLE>>];
+    TaskStatus [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD BGCOLOR="#ffe6cc"><B>TaskStatus &laquo;enumeration&raquo;</B></TD></TR>
+        <TR><TD ALIGN="LEFT">UNDONE, DONE</TD></TR>
+        <TR><TD ALIGN="LEFT">- label: String</TD></TR>
+        <TR><TD ALIGN="LEFT">+ label(): String</TD></TR>
+        <TR><TD ALIGN="LEFT">+ parse(raw): TaskStatus</TD></TR>
+      </TABLE>>];
+    DomainException [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+        <TR><TD BGCOLOR="#f8cecc"><B>DomainException</B></TD></TR>
+        <TR><TD ALIGN="LEFT">&lt;&lt;RuntimeException&gt;&gt;</TD></TR>
+      </TABLE>>];
+  }
+
+  ConsoleApp -> AuthService [arrowhead="vee"];
+  ConsoleApp -> ListService [arrowhead="vee"];
+  ConsoleApp -> TaskService [arrowhead="vee"];
+  ConsoleApp -> MutableClock [arrowhead="vee", style="dashed"];
+
+  AuthService -> UserRepository [arrowhead="vee"];
+  AuthService -> PasswordHasher [arrowhead="vee"];
+  AuthService -> Session [arrowhead="vee"];
+  ListService -> ListRepository [arrowhead="vee"];
+  ListService -> TaskRepository [arrowhead="vee"];
+  ListService -> Session [arrowhead="vee"];
+  TaskService -> ListRepository [arrowhead="vee"];
+  TaskService -> TaskRepository [arrowhead="vee"];
+  TaskService -> Session [arrowhead="vee"];
+  TaskService -> MutableClock [arrowhead="vee", style="dashed"];
+
+  InMemoryUserRepository -> UserRepository [style="dashed", arrowhead="empty", label="implements"];
+  InMemoryListRepository -> ListRepository [style="dashed", arrowhead="empty", label="implements"];
+  InMemoryTaskRepository -> TaskRepository [style="dashed", arrowhead="empty", label="implements"];
+  Pbkdf2PasswordHasher -> PasswordHasher [style="dashed", arrowhead="empty", label="implements"];
+
+  User -> PasswordHash [dir="both", arrowtail="diamond", arrowhead="none", taillabel="1", headlabel="1", label="passwordHash"];
+  TodoList -> ListName [dir="both", arrowtail="diamond", arrowhead="none", taillabel="1", headlabel="1", label="name"];
+  User -> TodoList [arrowhead="vee", taillabel="1", headlabel="0..*", label="owns"];
+  TodoList -> Task [dir="both", arrowtail="diamond", arrowhead="none", taillabel="1", headlabel="0..*", label="contains"];
+  Task -> Priority [arrowhead="vee", taillabel="0..*", headlabel="1"];
+  Task -> TaskStatus [arrowhead="vee", taillabel="0..*", headlabel="1"];
+
+  AuthService -> User [style="dotted", arrowhead="open", constraint="false"];
+  ListService -> TodoList [style="dotted", arrowhead="open", constraint="false"];
+  ListService -> ListName [style="dotted", arrowhead="open", constraint="false"];
+  TaskService -> Task [style="dotted", arrowhead="open", constraint="false"];
+  TaskService -> Priority [style="dotted", arrowhead="open", constraint="false"];
+  TaskService -> TaskStatus [style="dotted", arrowhead="open", constraint="false"];
+
+  ListName -> DomainException [style="dotted", arrowhead="open", constraint="false"];
+  Priority -> DomainException [style="dotted", arrowhead="open", constraint="false"];
+  TaskStatus -> DomainException [style="dotted", arrowhead="open", constraint="false"];
+  UserRepository -> DataAccessException [style="dotted", arrowhead="open", constraint="false"];
+  ListRepository -> DataAccessException [style="dotted", arrowhead="open", constraint="false"];
+  TaskRepository -> DataAccessException [style="dotted", arrowhead="open", constraint="false"];
+}

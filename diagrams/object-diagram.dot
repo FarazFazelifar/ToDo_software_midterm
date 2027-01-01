@@ -1,0 +1,90 @@
+digraph ObjectDiagram {
+  graph [fontname="DejaVu Sans", fontsize=11, rankdir=LR, nodesep=0.5, ranksep=0.7, pad=0.25];
+  node [fontname="DejaVu Sans", fontsize=9, shape=plaintext];
+  edge [fontname="DejaVu Sans", fontsize=8];
+
+  alice [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BGCOLOR="#e1d5e7"><B>alice: User</B></TD></TR>
+      <TR><TD ALIGN="LEFT">id = 1</TD></TR>
+      <TR><TD ALIGN="LEFT">username = "alice"</TD></TR>
+    </TABLE>>];
+  hash1 [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BGCOLOR="#e1d5e7"><B>h1: PasswordHash</B></TD></TR>
+      <TR><TD ALIGN="LEFT">salt = 16 random bytes</TD></TR>
+      <TR><TD ALIGN="LEFT">hash = 32 derived bytes</TD></TR>
+      <TR><TD ALIGN="LEFT">iterations = 120000</TD></TR>
+    </TABLE>>];
+  study [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BGCOLOR="#e1d5e7"><B>study: TodoList</B></TD></TR>
+      <TR><TD ALIGN="LEFT">id = 1</TD></TR>
+      <TR><TD ALIGN="LEFT">ownerId = 1</TD></TR>
+    </TABLE>>];
+  name1 [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BGCOLOR="#e1d5e7"><B>n1: ListName</B></TD></TR>
+      <TR><TD ALIGN="LEFT">value = "Study"</TD></TR>
+    </TABLE>>];
+  t1 [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BGCOLOR="#e1d5e7"><B>t1: Task</B></TD></TR>
+      <TR><TD ALIGN="LEFT">id = 1</TD></TR>
+      <TR><TD ALIGN="LEFT">listId = 1</TD></TR>
+      <TR><TD ALIGN="LEFT">title = "Read chapter"</TD></TR>
+      <TR><TD ALIGN="LEFT">priority = HIGH</TD></TR>
+      <TR><TD ALIGN="LEFT">deadline = 2027-01-05</TD></TR>
+      <TR><TD ALIGN="LEFT">status = UNDONE</TD></TR>
+    </TABLE>>];
+  t2 [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BGCOLOR="#e1d5e7"><B>t2: Task</B></TD></TR>
+      <TR><TD ALIGN="LEFT">id = 2</TD></TR>
+      <TR><TD ALIGN="LEFT">listId = 1</TD></TR>
+      <TR><TD ALIGN="LEFT">title = "Practice UML"</TD></TR>
+      <TR><TD ALIGN="LEFT">priority = MEDIUM</TD></TR>
+      <TR><TD ALIGN="LEFT">deadline = null</TD></TR>
+      <TR><TD ALIGN="LEFT">status = DONE</TD></TR>
+    </TABLE>>];
+  session [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BGCOLOR="#dae8fc"><B>session: Session</B></TD></TR>
+      <TR><TD ALIGN="LEFT">userId = 1</TD></TR>
+    </TABLE>>];
+  app [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BGCOLOR="#dae8fc"><B>app: ConsoleApp</B></TD></TR>
+      <TR><TD ALIGN="LEFT">clock = 2027-01-01</TD></TR>
+    </TABLE>>];
+  taskService [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BGCOLOR="#dae8fc"><B>taskService: TaskService</B></TD></TR>
+    </TABLE>>];
+  listRepo [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BGCOLOR="#d5e8d4"><B>listRepo: InMemoryListRepository</B></TD></TR>
+      <TR><TD ALIGN="LEFT">byId = {1 &rarr; study}</TD></TR>
+      <TR><TD ALIGN="LEFT">nextId = 2</TD></TR>
+    </TABLE>>];
+  taskRepo [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BGCOLOR="#d5e8d4"><B>taskRepo: InMemoryTaskRepository</B></TD></TR>
+      <TR><TD ALIGN="LEFT">byId = {1 &rarr; t1, 2 &rarr; t2}</TD></TR>
+      <TR><TD ALIGN="LEFT">nextId = 3</TD></TR>
+    </TABLE>>];
+
+  alice -> hash1 [label="passwordHash"];
+  alice -> study [label="owns"];
+  study -> name1 [label="name"];
+  study -> t1 [label="contains"];
+  study -> t2 [label="contains"];
+  session -> alice [label="current user"];
+  app -> taskService [label="taskService"];
+  taskService -> session [label="session"];
+  taskService -> listRepo [label="lists"];
+  taskService -> taskRepo [label="tasks"];
+  listRepo -> study [label="stores", style="dashed"];
+  taskRepo -> t1 [label="stores", style="dashed"];
+  taskRepo -> t2 [label="stores", style="dashed"];
+}

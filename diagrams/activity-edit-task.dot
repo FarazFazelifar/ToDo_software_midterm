@@ -1,0 +1,44 @@
+digraph ActivityEditTask {
+  graph [fontname="DejaVu Sans", fontsize=11, rankdir=TB, nodesep=0.45, ranksep=0.35, pad=0.25];
+  node [fontname="DejaVu Sans", fontsize=9];
+  edge [fontname="DejaVu Sans", fontsize=8];
+
+  start [shape=circle, label="", style="filled", fillcolor="black", width=0.25];
+  end [shape=doublecircle, label="", width=0.22];
+
+  loggedIn [shape=diamond, label="User logged in?"];
+  taskExists [shape=diamond, label="Task exists and\nbelongs to user?"];
+  undone [shape=diamond, label="Task status is\nUNDONE?"];
+  valid [shape=diamond, label="New title, priority\nand deadline valid?"];
+
+  readInput [shape=box, style="rounded", label="1. Read edit-task(taskId, title, priority, deadline)"];
+  notLogged [shape=box, style="rounded", label="Reject: Login required.\nData unchanged"];
+  notFound [shape=box, style="rounded", label="Reject: not found (user-facing message)\nData unchanged"];
+  completed [shape=box, style="rounded", label="Reject: Completed tasks cannot be edited.\nData unchanged"];
+  invalid [shape=box, style="rounded", label="Reject with reason:\n- Task title must be 1-80 characters.\n- Invalid priority.\n- Invalid deadline.\n- Deadline cannot be before today.\nData unchanged"];
+  normalize [shape=box, style="rounded", label="2. Trim title; parse priority;\nparse deadline relative to injected clock"];
+  replace [shape=box, style="rounded", label="3. Build new Task with same id and listId\n(atomic replacement of title, priority, deadline)"];
+  persist [shape=box, style="rounded", label="4. taskRepository.save(updatedTask)"];
+  showOk [shape=box, style="rounded", label="5. Show: Task updated: id"];
+  altGroup [shape=box, style="rounded,dashed", label="Alternate paths A1-A5:\nA1 guest -> Login required.\nA2 missing/foreign id -> not found.\nA3 completed task -> rejected.\nA4 invalid value -> all-or-nothing rejection.\nA5 deadline '-' -> cleared"];
+
+  start -> readInput;
+  readInput -> loggedIn;
+  loggedIn -> notLogged [label="no"];
+  loggedIn -> taskExists [label="yes"];
+  taskExists -> notFound [label="no"];
+  taskExists -> undone [label="yes"];
+  undone -> completed [label="no (DONE)"];
+  undone -> normalize [label="yes"];
+  normalize -> valid;
+  valid -> invalid [label="no"];
+  valid -> replace [label="yes"];
+  replace -> persist;
+  persist -> showOk;
+  showOk -> end;
+  notLogged -> end;
+  notFound -> end;
+  completed -> end;
+  invalid -> end;
+  altGroup -> end [style="dashed", arrowhead="none"];
+}

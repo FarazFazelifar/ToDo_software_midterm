@@ -1,0 +1,80 @@
+digraph ComponentDiagram {
+  graph [fontname="DejaVu Sans", fontsize=11, rankdir=TB, nodesep=0.35, ranksep=0.5, compound=true, pad=0.25];
+  node [fontname="DejaVu Sans", fontsize=9, shape=component];
+  edge [fontname="DejaVu Sans", fontsize=8];
+
+  subgraph cluster_cli {
+    label="CLI layer"; style="rounded,dashed"; color="#666666";
+    cli [label="ConsoleApp"];
+  }
+
+  subgraph cluster_service {
+    label="Service layer"; style="rounded,dashed"; color="#666666";
+    authService [label="AuthService"];
+    listService [label="ListService"];
+    taskService [label="TaskService"];
+    session [label="Session", shape=box];
+  }
+
+  subgraph cluster_security {
+    label="Security"; style="rounded,dashed"; color="#666666";
+    hasherIface [label="PasswordHasher", shape=ellipse, style="dashed"];
+    hasherImpl [label="Pbkdf2PasswordHasher"];
+  }
+
+  subgraph cluster_repo {
+    label="Repository layer (interfaces)"; style="rounded,dashed"; color="#666666";
+    userRepo [label="UserRepository", shape=ellipse, style="dashed"];
+    listRepo [label="ListRepository", shape=ellipse, style="dashed"];
+    taskRepo [label="TaskRepository", shape=ellipse, style="dashed"];
+  }
+
+  subgraph cluster_memory {
+    label="In-memory adapters"; style="rounded,dashed"; color="#666666";
+    userMem [label="InMemoryUserRepository"];
+    listMem [label="InMemoryListRepository"];
+    taskMem [label="InMemoryTaskRepository"];
+  }
+
+  subgraph cluster_model {
+    label="Domain model"; style="rounded,dashed"; color="#666666";
+    model [label="User, PasswordHash, TodoList,\nListName, Task, Priority, TaskStatus", shape=box];
+  }
+
+  main [label="Main (composition root)", shape=box, style="rounded"];
+
+  main -> cli [label="creates & runs"];
+  main -> authService [style="dotted", arrowhead="vee"];
+  main -> listService [style="dotted", arrowhead="vee"];
+  main -> taskService [style="dotted", arrowhead="vee"];
+  main -> userMem [style="dotted"];
+  main -> listMem [style="dotted"];
+  main -> taskMem [style="dotted"];
+  main -> hasherImpl [style="dotted"];
+
+  cli -> authService [label="register / login / logout"];
+  cli -> listService [label="lists"];
+  cli -> taskService [label="tasks"];
+
+  authService -> userRepo;
+  authService -> hasherIface;
+  authService -> session;
+  listService -> listRepo;
+  listService -> taskRepo;
+  listService -> session;
+  taskService -> listRepo;
+  taskService -> taskRepo;
+  taskService -> session;
+
+  userMem -> userRepo [style="dashed", arrowhead="empty", label="implements"];
+  listMem -> listRepo [style="dashed", arrowhead="empty", label="implements"];
+  taskMem -> taskRepo [style="dashed", arrowhead="empty", label="implements"];
+  hasherImpl -> hasherIface [style="dashed", arrowhead="empty", label="implements"];
+
+  authService -> model [style="dotted", arrowhead="open"];
+  listService -> model [style="dotted", arrowhead="open"];
+  taskService -> model [style="dotted", arrowhead="open"];
+  userRepo -> model [style="dotted", arrowhead="open"];
+  listRepo -> model [style="dotted", arrowhead="open"];
+  taskRepo -> model [style="dotted", arrowhead="open"];
+}
