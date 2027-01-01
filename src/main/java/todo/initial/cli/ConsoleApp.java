@@ -131,6 +131,10 @@ public final class ConsoleApp {
         if (taskId == null) {
             return "Invalid id.";
         }
+        String validation = service.validateTaskDeletion(taskId);
+        if (!validation.isEmpty()) {
+            return validation;
+        }
         out.println("Confirm deletion? (yes/no)");
         String answer;
         try {
@@ -140,10 +144,6 @@ public final class ConsoleApp {
         }
         if (answer == null || !answer.trim().equalsIgnoreCase("yes")) {
             return "Deletion cancelled.";
-        }
-        String validation = service.validateTaskDeletion(taskId);
-        if (!validation.isEmpty()) {
-            return validation;
         }
         return service.deleteTask(taskId);
     }
