@@ -1,0 +1,28 @@
+digraph story {
+graph [rankdir=TB, bgcolor="white", pad="0.2", nodesep="0.5", ranksep="0.7", fontname="DejaVu Sans", fontsize=16];
+node [fontname="DejaVu Sans", fontsize=14, margin="0.18,0.12"];
+edge [fontname="DejaVu Sans", fontsize=12, arrowsize=0.8];
+label="2. Login"; labelloc=t;
+subgraph cluster_main { label="Main scenario"; color="#4C7282"; style=rounded;
+actor [shape=ellipse,style=filled,fillcolor="#E4EFF4",label="Guest (role)"];
+app [shape=ellipse,style=filled,fillcolor="#E4EFF4",label="To-do application (role)"];
+object0 [shape=box,label="Credentials (work object)"];
+object1 [shape=box,label="Session (work object)"];
+actor -> app [label="1. submits username and password"];
+app -> object0 [label="2. validates request"];
+app -> object1 [label="3. authenticates correct\ncredentials"];
+result [shape=box,label="Visible result (work object)"];
+app -> result [label="4. displays result to caller"];
+}
+subgraph cluster_alt { label="Separate alternative scenarios"; color="#A66554"; style=rounded;
+altactor [shape=ellipse,style=filled,fillcolor="#F6E8E2",label="Caller (role)"];
+altresult [shape=box,label="Response / unchanged state (work object)"];
+a1 [shape=box,style=rounded,label="Wrong or unknown credentials:\nremain guest"];
+altactor -> a1 [label="A1.1 request"];
+a1 -> altresult [label="A1.2 response"];
+a2 [shape=box,style=rounded,label="Already authenticated: reject"];
+altactor -> a2 [label="A2.1 request"];
+a2 -> altresult [label="A2.2 response"];
+}
+object1 -> altactor [style=invis];
+}
