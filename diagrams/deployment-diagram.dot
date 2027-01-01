@@ -1,0 +1,32 @@
+digraph DeploymentDiagram {
+  graph [fontname="DejaVu Sans", fontsize=11, rankdir=TB, nodesep=0.5, ranksep=0.5, compound=true, pad=0.25];
+  node [fontname="DejaVu Sans", fontsize=9];
+  edge [fontname="DejaVu Sans", fontsize=8];
+
+  subgraph cluster_workstation {
+    label="&laquo;device&raquo;\nUser workstation (Linux)"; style="rounded"; color="#333333";
+    subgraph cluster_jvm {
+      label="&laquo;execution environment&raquo;\nJVM (OpenJDK 21)"; style="rounded,dashed"; color="#333333";
+      artifact [label="&laquo;artifact&raquo;\ntodo-app classes", shape=box, style="solid"];
+      terminal [label="&laquo;artifact&raquo;\nstdin / stdout console", shape=box];
+      memory [label="&laquo;artifact&raquo;\ntodo.refactored.repository.memory\nIn-memory repositories", shape=box, style="dashed"];
+      hasher [label="&laquo;artifact&raquo;\ntodo.refactored.security\nPBKDF2 hasher", shape=box, style="dashed"];
+    }
+    subgraph cluster_docs {
+      label="Offline deliverables (not loaded at runtime)"; style="rounded,dotted"; color="#666666";
+      artifacts [label="&laquo;artifact&raquo;\nreport.pdf / diagrams (sources + renders)\n/ tests and evidence", shape=box, style="dotted"];
+    }
+  }
+
+  javac [label="&laquo;device&raquo;\nDeveloper machine\njavac / dot / xelatex", shape=box, style="rounded,dashed"];
+  github [label="&laquo;external device&raquo;\nGitHub remote repository\n(pending user action)", shape=box, style="rounded,dashed"];
+
+  artifact -> terminal [label="reads commands / writes output", dir="both"];
+  artifact -> memory [label="uses in process"];
+  artifact -> hasher [label="uses in process"];
+  hasher -> artifact [label="hashes passwords", style="dashed"];
+  memory -> artifact [label="returns domain objects", style="dashed"];
+  javac -> artifact [label="compiles", style="dashed"];
+  javac -> artifacts [label="renders", style="dashed"];
+  artifacts -> github [label="git push (pending)", style="dashed"];
+}

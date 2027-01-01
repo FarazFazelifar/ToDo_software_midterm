@@ -1,0 +1,31 @@
+digraph ActivityOverdue {
+  graph [fontname="DejaVu Sans", fontsize=11, rankdir=TB, nodesep=0.45, ranksep=0.35, pad=0.25];
+  node [fontname="DejaVu Sans", fontsize=9];
+  edge [fontname="DejaVu Sans", fontsize=8];
+
+  start [shape=circle, label="", style="filled", fillcolor="black", width=0.25];
+  end [shape=doublecircle, label="", width=0.22];
+
+  checkLogin [shape=diamond, label="User logged in?"];
+  loadLists [shape=box, style="rounded", label="1. Find all lists owned by current user"];
+  loop [shape=box, style="rounded", label="2. For each list: find its tasks"];
+  filter [shape=box, style="rounded", label="3. Keep UNDONE tasks with\ndeadline &lt; today (injected clock)"];
+  empty [shape=diamond, label="Any overdue task?"];
+  sort [shape=box, style="rounded", label="4. Sort by deadline ascending,\nthen task id ascending"];
+  render [shape=box, style="rounded", label="5. Show each: taskId | listId | listName |\ntitle | priority | deadline"];
+  none [shape=box, style="rounded", label="Show: No overdue tasks."];
+  guest [shape=box, style="rounded", label="Reject: Login required."];
+
+  start -> checkLogin;
+  checkLogin -> guest [label="no"];
+  checkLogin -> loadLists [label="yes"];
+  loadLists -> loop;
+  loop -> filter;
+  filter -> empty;
+  empty -> none [label="no"];
+  empty -> sort [label="yes"];
+  sort -> render;
+  render -> end;
+  none -> end;
+  guest -> end;
+}
