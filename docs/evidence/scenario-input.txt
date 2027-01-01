@@ -1,0 +1,128 @@
+show-lists
+register |  alice  | secret123
+register |  alice | secret123
+register |  | secret123
+register | carol |
+register | carol | 1234567
+register | carol | 12345678
+login | alice | wrongpass
+login | nobody | secret123
+show-lists
+login | alice | secret123
+register | dave | password1
+create-list |    
+create-list |  Study  
+create-list | Study
+create-list | LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+create-list | MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+delete-list | 2
+delete-list | 2
+create-list | Chores
+create-list | DoneList
+create-list | Empty
+show-lists
+show-tasks | 5
+show-tasks | 999
+add-task | 999 | Anything | HIGH | 2027-01-05
+add-task | 1 |  Read chapter  | HIGH | 2027-01-05
+add-task | 1 |  | LOW | -
+add-task | 1 | BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB | LOW | -
+add-task | 1 | CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC | MEDIUM | -
+add-task | 1 | Read chapter | LOW | -
+add-task | 1 | Bad Priority | URGENT | -
+add-task | 1 | Bad Date | LOW | 2027-02-30
+add-task | 1 | Bad Date | LOW | 2026-12-31
+add-task | 1 | Today task | LOW | 2027-01-01
+add-task | 3 | Buy milk | LOW | -
+add-task | 3 | Older | HIGH | 2027-01-03
+add-task | 4 | Only done | MEDIUM | 2027-01-04
+show-tasks | 1
+show-tasks | 4
+set-status | 7 | DONE
+show-lists
+set-status | 7 | DONE
+set-status | 7 | UNDONE
+show-lists
+set-status | 7 | DONE
+delete-list | 4
+delete-list | 1
+show-lists
+delete-list | 5
+show-lists
+set-status | 1 | DONE
+show-lists
+set-status | 1 | UNDONE
+show-lists
+logout
+show-lists
+show-tasks | 1
+show-overdue
+delete-task | 1
+delete-task | 999
+logout
+register | bob | another123
+login | bob | another123
+show-lists
+show-tasks | 1
+delete-list | 3
+add-task | 1 | Hack | HIGH | -
+edit-task | 1 | Hacked | LOW | -
+set-status | 1 | DONE
+delete-task | 1
+delete-task | 999
+create-list | Study
+show-lists
+add-task | 6 | Bob task | MEDIUM | 2027-01-02
+show-lists
+show-overdue
+show-tasks | 6
+logout
+login | alice | secret123
+show-lists
+show-tasks | 1
+edit-task | 7 | Try edit | LOW | -
+edit-task | 8 | Hacked | LOW | -
+set-status | 8 | DONE
+show-tasks | 6
+delete-list | 6
+edit-task | 2 | Edited task | HIGH | 2027-01-06
+edit-task | 2 | Edited task | HIGH | -
+edit-task | 3 | New title | URGENT | 2027-01-10
+edit-task | 3 | New title | MEDIUM | 2026-12-31
+edit-task | 3 | New title | MEDIUM | 2027-02-30
+show-tasks | 1
+edit-task | 999 | X | LOW | -
+add-task | 3 | Delete done | LOW | -
+set-status | 9 | DONE
+delete-task | 9
+no
+show-tasks | 3
+delete-task | 9
+yes
+show-tasks | 3
+add-task | 3 | Delete undone | LOW | -
+delete-task | 10
+no
+show-tasks | 3
+delete-task | 10
+yes
+show-tasks | 3
+delete-task | 999
+show-overdue
+add-task | 3 | Tie deadline | MEDIUM | 2027-01-05
+add-task | 3 | Due today later | LOW | 2027-01-10
+test-clock | 2027-01-10
+show-overdue
+add-task | 1 | Past attempt | LOW | 2027-01-09
+edit-task | 4 | Today task | LOW | 2027-01-09
+edit-task | 4 | Today task | LOW | 2027-01-11
+show-overdue
+logout
+login | bob | another123
+show-lists
+show-overdue
+logout
+show-overdue
+login | alice | wrong
+show-lists
+quit

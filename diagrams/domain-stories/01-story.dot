@@ -1,0 +1,34 @@
+digraph story {
+graph [rankdir=TB, bgcolor="white", pad="0.2", nodesep="0.5", ranksep="0.7", fontname="DejaVu Sans", fontsize=16];
+node [fontname="DejaVu Sans", fontsize=14, margin="0.18,0.12"];
+edge [fontname="DejaVu Sans", fontsize=12, arrowsize=0.8];
+label="1. Registration"; labelloc=t;
+subgraph cluster_main { label="Main scenario"; color="#4C7282"; style=rounded;
+actor [shape=ellipse,style=filled,fillcolor="#E4EFF4",label="Guest (role)"];
+app [shape=ellipse,style=filled,fillcolor="#E4EFF4",label="To-do application (role)"];
+object0 [shape=box,label="Credentials (work object)"];
+object1 [shape=box,label="Account (work object)"];
+actor -> app [label="1. submits username and password"];
+app -> object0 [label="2. validates request"];
+app -> object1 [label="3. creates unique account with\npassword hash"];
+result [shape=box,label="Visible result (work object)"];
+app -> result [label="4. displays result to caller"];
+}
+subgraph cluster_alt { label="Separate alternative scenarios"; color="#A66554"; style=rounded;
+altactor [shape=ellipse,style=filled,fillcolor="#F6E8E2",label="Caller (role)"];
+altresult [shape=box,label="Response / unchanged state (work object)"];
+a1 [shape=box,style=rounded,label="Blank username or password: reject"];
+altactor -> a1 [label="A1.1 request"];
+a1 -> altresult [label="A1.2 response"];
+a2 [shape=box,style=rounded,label="Password shorter than 8\ncharacters: reject"];
+altactor -> a2 [label="A2.1 request"];
+a2 -> altresult [label="A2.2 response"];
+a3 [shape=box,style=rounded,label="Trimmed username already exists:\nreject"];
+altactor -> a3 [label="A3.1 request"];
+a3 -> altresult [label="A3.2 response"];
+a4 [shape=box,style=rounded,label="Already authenticated: reject"];
+altactor -> a4 [label="A4.1 request"];
+a4 -> altresult [label="A4.2 response"];
+}
+object1 -> altactor [style=invis];
+}

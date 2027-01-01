@@ -1,0 +1,191 @@
+> Login required.
+> Registered: alice
+> Username already exists.
+> Username is required.
+> Password is required.
+> Password must be at least 8 characters.
+> Registered: carol
+> Invalid username or password.
+> Invalid username or password.
+> Login required.
+> Logged in: alice
+> Already logged in.
+> List name must be 1-40 characters.
+> List created: 1 | Study
+> List name already exists.
+> List created: 2 | LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+> List name must be 1-40 characters.
+> List deleted: 2.
+> مورد یافت نشد
+> List created: 3 | Chores
+> List created: 4 | DoneList
+> List created: 5 | Empty
+> Lists:
+1 | Study | remaining=0
+3 | Chores | remaining=0
+4 | DoneList | remaining=0
+5 | Empty | remaining=0
+> No tasks in this list.
+> مورد یافت نشد
+> مورد یافت نشد
+> Task added: 1
+> Task title must be 1-80 characters.
+> Task title must be 1-80 characters.
+> Task added: 2
+> Task added: 3
+> Invalid priority.
+> Invalid deadline.
+> Deadline cannot be before today.
+> Task added: 4
+> Task added: 5
+> Task added: 6
+> Task added: 7
+> Tasks for list 1:
+1 | Read chapter | زیاد | 2027-01-05 | انجام‌نشده
+2 | CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC | متوسط | بدون مهلت | انجام‌نشده
+3 | Read chapter | کم | بدون مهلت | انجام‌نشده
+4 | Today task | کم | 2027-01-01 | انجام‌نشده
+> Tasks for list 4:
+7 | Only done | متوسط | 2027-01-04 | انجام‌نشده
+> Task status updated: 7 | انجام‌شده
+> Lists:
+1 | Study | remaining=4
+3 | Chores | remaining=2
+4 | DoneList | remaining=0
+5 | Empty | remaining=0
+> Status is already set.
+> Task status updated: 7 | انجام‌نشده
+> Lists:
+1 | Study | remaining=4
+3 | Chores | remaining=2
+4 | DoneList | remaining=1
+5 | Empty | remaining=0
+> Task status updated: 7 | انجام‌شده
+> Cannot delete list: it contains tasks.
+> Cannot delete list: it contains tasks.
+> Lists:
+1 | Study | remaining=4
+3 | Chores | remaining=2
+4 | DoneList | remaining=0
+5 | Empty | remaining=0
+> List deleted: 5.
+> Lists:
+1 | Study | remaining=4
+3 | Chores | remaining=2
+4 | DoneList | remaining=0
+> Task status updated: 1 | انجام‌شده
+> Lists:
+1 | Study | remaining=3
+3 | Chores | remaining=2
+4 | DoneList | remaining=0
+> Task status updated: 1 | انجام‌نشده
+> Lists:
+1 | Study | remaining=4
+3 | Chores | remaining=2
+4 | DoneList | remaining=0
+> Logged out.
+> Login required.
+> Login required.
+> Login required.
+> Login required.
+> Login required.
+> Not logged in.
+> Registered: bob
+> Logged in: bob
+> No lists.
+> مورد یافت نشد
+> مورد یافت نشد
+> مورد یافت نشد
+> مورد یافت نشد
+> مورد یافت نشد
+> مورد یافت نشد
+> مورد یافت نشد
+> List created: 6 | Study
+> Lists:
+6 | Study | remaining=0
+> Task added: 8
+> Lists:
+6 | Study | remaining=1
+> No overdue tasks.
+> Tasks for list 6:
+8 | Bob task | متوسط | 2027-01-02 | انجام‌نشده
+> Logged out.
+> Logged in: alice
+> Lists:
+1 | Study | remaining=4
+3 | Chores | remaining=2
+4 | DoneList | remaining=0
+> Tasks for list 1:
+1 | Read chapter | زیاد | 2027-01-05 | انجام‌نشده
+2 | CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC | متوسط | بدون مهلت | انجام‌نشده
+3 | Read chapter | کم | بدون مهلت | انجام‌نشده
+4 | Today task | کم | 2027-01-01 | انجام‌نشده
+> Completed tasks cannot be edited.
+> مورد یافت نشد
+> مورد یافت نشد
+> مورد یافت نشد
+> مورد یافت نشد
+> Task updated: 2
+> Task updated: 2
+> Invalid priority.
+> Deadline cannot be before today.
+> Invalid deadline.
+> Tasks for list 1:
+1 | Read chapter | زیاد | 2027-01-05 | انجام‌نشده
+2 | Edited task | زیاد | بدون مهلت | انجام‌نشده
+3 | Read chapter | کم | بدون مهلت | انجام‌نشده
+4 | Today task | کم | 2027-01-01 | انجام‌نشده
+> مورد یافت نشد
+> Task added: 9
+> Task status updated: 9 | انجام‌شده
+> Confirm deletion? (yes/no)
+Deletion cancelled.
+> Tasks for list 3:
+5 | Buy milk | کم | بدون مهلت | انجام‌نشده
+6 | Older | زیاد | 2027-01-03 | انجام‌نشده
+9 | Delete done | کم | بدون مهلت | انجام‌شده
+> Confirm deletion? (yes/no)
+Task deleted: 9.
+> Tasks for list 3:
+5 | Buy milk | کم | بدون مهلت | انجام‌نشده
+6 | Older | زیاد | 2027-01-03 | انجام‌نشده
+> Task added: 10
+> Confirm deletion? (yes/no)
+Deletion cancelled.
+> Tasks for list 3:
+5 | Buy milk | کم | بدون مهلت | انجام‌نشده
+6 | Older | زیاد | 2027-01-03 | انجام‌نشده
+10 | Delete undone | کم | بدون مهلت | انجام‌نشده
+> Confirm deletion? (yes/no)
+Task deleted: 10.
+> Tasks for list 3:
+5 | Buy milk | کم | بدون مهلت | انجام‌نشده
+6 | Older | زیاد | 2027-01-03 | انجام‌نشده
+> مورد یافت نشد
+> No overdue tasks.
+> Task added: 11
+> Task added: 12
+> Clock set to 2027-01-10.
+> Overdue tasks:
+4 | 1 | Study | Today task | کم | 2027-01-01
+6 | 3 | Chores | Older | زیاد | 2027-01-03
+1 | 1 | Study | Read chapter | زیاد | 2027-01-05
+11 | 3 | Chores | Tie deadline | متوسط | 2027-01-05
+> Deadline cannot be before today.
+> Deadline cannot be before today.
+> Task updated: 4
+> Overdue tasks:
+6 | 3 | Chores | Older | زیاد | 2027-01-03
+1 | 1 | Study | Read chapter | زیاد | 2027-01-05
+11 | 3 | Chores | Tie deadline | متوسط | 2027-01-05
+> Logged out.
+> Logged in: bob
+> Lists:
+6 | Study | remaining=1
+> Overdue tasks:
+8 | 6 | Study | Bob task | متوسط | 2027-01-02
+> Logged out.
+> Login required.
+> Invalid username or password.
+> Login required.
+> 
